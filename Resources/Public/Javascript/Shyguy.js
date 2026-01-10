@@ -26,18 +26,22 @@ class InsertSoftHyphenHandler {
     event.preventDefault();
 
     let activeElement = document.activeElement;
-    const domEditableElement = document.querySelector(".ck-editor__editable_inline");
-    const editorInstance = domEditableElement.ckeditorInstance;
-
-    if (editorInstance.editing.view.document.isFocused === true) {
-      editorInstance.execute("insertText", { text: "­" });
-      editorInstance.editing.view.focus();
-    } else if (activeElement.tagName.toLowerCase() === "input" || activeElement.tagName.toLowerCase() === "textarea") {
+    if (activeElement.tagName.toLowerCase() === "input" || activeElement.tagName.toLowerCase() === "textarea") {
       let activeElementRange = this.getCaretPosition(activeElement);
 
       activeElement.value = this.replaceRange(activeElement.value, activeElementRange["start"], activeElementRange["end"], "↵");
-      activeElement.dispatchEvent(new Event("change", { "bubbles": true }));
-      activeElement.dispatchEvent(new Event("keyup", { "bubbles": true }));
+      activeElement.dispatchEvent(new Event("change", {"bubbles": true}));
+      activeElement.dispatchEvent(new Event("keyup", {"bubbles": true}));
+    } else {
+      const domEditableElement = document.querySelector(".ck-editor__editable_inline");
+      if (!domEditableElement.hasOwnProperty('ckeditorInstance')) {
+        return;
+      }
+      const editorInstance = domEditableElement.ckeditorInstance;
+      if (editorInstance.hasOwnProperty('editing') && editorInstance.editing.view.document.isFocused === true) {
+        editorInstance.execute("insertText", {text: "­"});
+        editorInstance.editing.view.focus();
+      }
     }
   }
 

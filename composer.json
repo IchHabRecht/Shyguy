@@ -21,7 +21,7 @@
 		"source": "https://github.com/WapplerSystems/Shyguy"
 	},
 	"require": {
-		"typo3/cms-core": " ^12.4"
+		"typo3/cms-core": " ^14.3"
 	},
 	"autoload": {
 		"psr-4": {

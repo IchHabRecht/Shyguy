@@ -49,7 +49,7 @@ class InsertSoftHyphenHandler {
    * Replace Existing ↵ with &shy; glyph in input fields and text areas
    */
   replaceDomGlyphes() {
-    const elements = document.querySelectorAll("input, .form-wizards-element textarea[id^=\"formengine-textarea-\"]");
+    const elements = document.querySelectorAll("input, .form-wizards-item-element textarea[id^=\"formengine-textarea-\"]");
     elements.forEach(function(element) {
       element.value = element.value.replace(/(\&shy;|\­)/gi, "↵");
     });

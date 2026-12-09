@@ -5,7 +5,7 @@ namespace WapplerSystems\Shyguy\EventListener;
 use TYPO3\CMS\Backend\Template\Components\ButtonBar;
 use TYPO3\CMS\Backend\Template\Components\Buttons\InputButton;
 use TYPO3\CMS\Backend\Template\Components\ModifyButtonBarEvent;
-use TYPO3\CMS\Core\Imaging\Icon;
+use TYPO3\CMS\Core\Imaging\IconSize;
 use TYPO3\CMS\Core\Imaging\IconFactory;
 use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -30,7 +30,7 @@ class ShyguyButtonBar {
                         'LLL:EXT:shyguy/Resources/Private/Language/locallang.xlf:set_hyphen'
                     )
                 )
-                ->setIcon($iconFactory->getIcon('insert-soft-hyphen', Icon::SIZE_SMALL))
+                ->setIcon($iconFactory->getIcon('insert-soft-hyphen', IconSize::SMALL))
                 ->setShowLabelText(true);
 
             $pos = max(array_keys($buttons[ButtonBar::BUTTON_POSITION_LEFT])) + 1;

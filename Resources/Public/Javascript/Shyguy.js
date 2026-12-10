@@ -33,8 +33,8 @@ class InsertSoftHyphenHandler {
       activeElement.dispatchEvent(new Event("change", {"bubbles": true}));
       activeElement.dispatchEvent(new Event("keyup", {"bubbles": true}));
     } else {
-      const domEditableElement = document.querySelector(".ck-editor__editable_inline");
-      if (!domEditableElement.hasOwnProperty('ckeditorInstance')) {
+      const domEditableElement = activeElement.closest(".ck-editor__editable_inline");
+      if (!domEditableElement?.hasOwnProperty('ckeditorInstance')) {
         return;
       }
       const editorInstance = domEditableElement.ckeditorInstance;

@@ -13,7 +13,9 @@ class InsertSoftHyphenHandler {
       this.btnInsertShy.addEventListener("mousedown", this.handleInsertShyClick.bind(this));
     }
 
-    document.addEventListener("shown.bs.collapse", this.replaceDomGlyphes.bind(this));
+    document.addEventListener("shown.bs.collapse", (event) => {
+      this.replaceDomGlyphes(event.target);
+    });
 
     this.replaceDomGlyphes();
 
@@ -50,10 +52,13 @@ class InsertSoftHyphenHandler {
   /**
    * Replace Existing ↵ with &shy; glyph in input fields and text areas
    */
-  replaceDomGlyphes() {
-    const elements = document.querySelectorAll("input, .form-wizards-item-element textarea[id^=\"formengine-textarea-\"]");
+  replaceDomGlyphes(root = document) {
+    const elements = root.querySelectorAll("input, .form-wizards-item-element textarea[id^=\"formengine-textarea-\"]");
     elements.forEach(function(element) {
-      element.value = element.value.replace(/(\&shy;|\­)/gi, "↵");
+      const value = element.value.replace(/(&shy;|\u00AD)/gi, "↵");
+      if (element.value !== value) {
+        element.value = value;
+      }
     });
   }
 

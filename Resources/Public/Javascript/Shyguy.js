@@ -13,6 +13,8 @@ class InsertSoftHyphenHandler {
       this.btnInsertShy.addEventListener("mousedown", this.handleInsertShyClick.bind(this));
     }
 
+    document.addEventListener("shown.bs.collapse", this.replaceDomGlyphes.bind(this));
+
     this.replaceDomGlyphes();
 
     return this;
@@ -33,8 +35,8 @@ class InsertSoftHyphenHandler {
       activeElement.dispatchEvent(new Event("change", {"bubbles": true}));
       activeElement.dispatchEvent(new Event("keyup", {"bubbles": true}));
     } else {
-      const domEditableElement = document.querySelector(".ck-editor__editable_inline");
-      if (!domEditableElement.hasOwnProperty('ckeditorInstance')) {
+      const domEditableElement = activeElement.closest(".ck-editor__editable_inline");
+      if (!domEditableElement?.hasOwnProperty('ckeditorInstance')) {
         return;
       }
       const editorInstance = domEditableElement.ckeditorInstance;
@@ -49,7 +51,7 @@ class InsertSoftHyphenHandler {
    * Replace Existing ↵ with &shy; glyph in input fields and text areas
    */
   replaceDomGlyphes() {
-    const elements = document.querySelectorAll("input, .form-wizards-element textarea[id^=\"formengine-textarea-\"]");
+    const elements = document.querySelectorAll("input, .form-wizards-item-element textarea[id^=\"formengine-textarea-\"]");
     elements.forEach(function(element) {
       element.value = element.value.replace(/(\&shy;|\­)/gi, "↵");
     });

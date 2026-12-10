@@ -14,10 +14,10 @@ class InsertSoftHyphenHandler {
     }
 
     document.addEventListener("shown.bs.collapse", (event) => {
-      this.replaceDomGlyphes(event.target);
+      this.replaceDomGlyphs(event.target);
     });
 
-    this.replaceDomGlyphes();
+    this.replaceDomGlyphs();
 
     return this;
   }
@@ -41,11 +41,11 @@ class InsertSoftHyphenHandler {
       activeElement.dispatchEvent(new Event("keyup", {"bubbles": true}));
     } else {
       const domEditableElement = activeElement?.closest(".ck-editor__editable_inline");
-      if (!domEditableElement?.hasOwnProperty('ckeditorInstance')) {
+      if (!domEditableElement || !Object.hasOwn(domEditableElement, 'ckeditorInstance')) {
         return;
       }
       const editorInstance = domEditableElement.ckeditorInstance;
-      if (editorInstance.hasOwnProperty('editing') && editorInstance.editing.view.document.isFocused === true) {
+      if (Object.hasOwn(editorInstance, 'editing') && editorInstance.editing.view.document.isFocused === true) {
         editorInstance.execute("insertText", {text: "­"});
         editorInstance.editing.view.focus();
       }
@@ -53,10 +53,10 @@ class InsertSoftHyphenHandler {
   }
 
   /**
-   * Replace Existing ↵ with &shy; glyph in input fields and text areas
+   * Replace soft hyphens with the visible marker in form fields
    */
-  replaceDomGlyphes(root = document) {
-    const elements = root.querySelectorAll("input, .form-wizards-item-element textarea[id^=\"formengine-textarea-\"]");
+  replaceDomGlyphs(root = document) {
+    const elements = root.querySelectorAll("input, textarea[id^=\"formengine-textarea-\"]");
     elements.forEach((element) => {
       if (!this.isTextControl(element)) {
         return;

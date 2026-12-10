@@ -13,6 +13,8 @@ class InsertSoftHyphenHandler {
       this.btnInsertShy.addEventListener("mousedown", this.handleInsertShyClick.bind(this));
     }
 
+    document.addEventListener("shown.bs.collapse", this.replaceDomGlyphes.bind(this));
+
     this.replaceDomGlyphes();
 
     return this;

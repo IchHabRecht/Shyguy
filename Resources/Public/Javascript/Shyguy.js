@@ -30,14 +30,17 @@ class InsertSoftHyphenHandler {
     event.preventDefault();
 
     let activeElement = document.activeElement;
-    if (activeElement.tagName.toLowerCase() === "input" || activeElement.tagName.toLowerCase() === "textarea") {
+    if (this.isTextControl(activeElement)) {
+      if (activeElement.readOnly || activeElement.disabled) {
+        return;
+      }
       let activeElementRange = this.getCaretPosition(activeElement);
 
       activeElement.value = this.replaceRange(activeElement.value, activeElementRange["start"], activeElementRange["end"], "↵");
       activeElement.dispatchEvent(new Event("change", {"bubbles": true}));
       activeElement.dispatchEvent(new Event("keyup", {"bubbles": true}));
     } else {
-      const domEditableElement = activeElement.closest(".ck-editor__editable_inline");
+      const domEditableElement = activeElement?.closest(".ck-editor__editable_inline");
       if (!domEditableElement?.hasOwnProperty('ckeditorInstance')) {
         return;
       }
@@ -54,7 +57,10 @@ class InsertSoftHyphenHandler {
    */
   replaceDomGlyphes(root = document) {
     const elements = root.querySelectorAll("input, .form-wizards-item-element textarea[id^=\"formengine-textarea-\"]");
-    elements.forEach(function(element) {
+    elements.forEach((element) => {
+      if (!this.isTextControl(element)) {
+        return;
+      }
       const value = element.value.replace(/(&shy;|\u00AD)/gi, "↵");
       if (element.value !== value) {
         element.value = value;
@@ -67,9 +73,15 @@ class InsertSoftHyphenHandler {
    */
   getCaretPosition(ctrl) {
     return {
-      "start": ctrl.selectionStart ?? 0,
-      "end": ctrl.selectionEnd ?? 0
+      "start": ctrl.selectionStart,
+      "end": ctrl.selectionEnd
     };
+  }
+
+  isTextControl(element) {
+    return element instanceof HTMLTextAreaElement
+      || (element instanceof HTMLInputElement
+        && ["text", "search", "tel", "url"].includes(element.type));
   }
 
   /**

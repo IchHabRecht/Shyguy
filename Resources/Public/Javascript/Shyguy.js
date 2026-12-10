@@ -10,7 +10,12 @@ class InsertSoftHyphenHandler {
    */
   init() {
     if (this.btnInsertShy) {
-      this.btnInsertShy.addEventListener("mousedown", this.handleInsertShyClick.bind(this));
+      document.addEventListener("focusin", (event) => {
+        if (this.isTextControl(event.target) || event.target.closest?.(".ck-editor__editable_inline")) {
+          this.lastEditableElement = event.target;
+        }
+      });
+      this.btnInsertShy.addEventListener("click", this.handleInsertShyClick.bind(this));
     }
 
     document.addEventListener("shown.bs.collapse", (event) => {
@@ -28,6 +33,21 @@ class InsertSoftHyphenHandler {
    */
   handleInsertShyClick(event) {
     event.preventDefault();
+
+    const target = this.lastEditableElement;
+    if (!target?.isConnected || !target.getClientRects().length || target.disabled || target.readOnly) {
+      return;
+    }
+
+    const editor = target.closest(".ck-editor__editable_inline")?.ckeditorInstance;
+    if (editor) {
+      if (editor.isReadOnly) {
+        return;
+      }
+      editor.editing.view.focus();
+    } else {
+      target.focus();
+    }
 
     let activeElement = document.activeElement;
     if (this.isTextControl(activeElement)) {

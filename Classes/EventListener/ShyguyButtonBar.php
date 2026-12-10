@@ -8,21 +8,21 @@ use TYPO3\CMS\Backend\Template\Components\ModifyButtonBarEvent;
 use TYPO3\CMS\Core\Imaging\IconSize;
 use TYPO3\CMS\Core\Imaging\IconFactory;
 use TYPO3\CMS\Core\Page\PageRenderer;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 class ShyguyButtonBar {
+    public function __construct(
+        private readonly PageRenderer $pageRenderer,
+        private readonly IconFactory $iconFactory,
+    ) {}
+
     public function __invoke(ModifyButtonBarEvent $event): void
     {
-        /** @var PageRenderer $pageRenderer */
-        $pageRenderer = GeneralUtility::makeInstance(PageRenderer::class);
-        $pageRenderer->loadJavaScriptModule('@wapplersystems/shyguy/Shyguy.js');
+        $this->pageRenderer->loadJavaScriptModule('@wapplersystems/shyguy/Shyguy.js');
 
         $buttons = $event->getButtons();
         $saveButton = $buttons[ButtonBar::BUTTON_POSITION_LEFT][2][0] ?? null;
 
         if ($saveButton instanceof InputButton && $saveButton->getName() === '_savedok') {
-            $iconFactory = GeneralUtility::makeInstance(IconFactory::class);
-
             $insertSoftHyphen = $event->getButtonBar()->makeLinkButton()
                 ->setHref('#insertSoftHyphen')
                 ->setTitle(
@@ -30,7 +30,7 @@ class ShyguyButtonBar {
                         'LLL:EXT:shyguy/Resources/Private/Language/locallang.xlf:set_hyphen'
                     )
                 )
-                ->setIcon($iconFactory->getIcon('insert-soft-hyphen', IconSize::SMALL))
+                ->setIcon($this->iconFactory->getIcon('insert-soft-hyphen', IconSize::SMALL))
                 ->setShowLabelText(true);
 
             $pos = max(array_keys($buttons[ButtonBar::BUTTON_POSITION_LEFT])) + 1;
